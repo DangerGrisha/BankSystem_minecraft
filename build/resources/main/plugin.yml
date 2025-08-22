@@ -1,0 +1,34 @@
+name: MoneySystemPlugin
+main: org.money.money.Main
+version: 1.0
+api-version: 1.21
+softdepend: [Vault]
+commands:
+  coin:
+    description: Give yourself coin items
+    usage: /coin <b1|b2|b3|silver|gold|plat> [amount]
+    permission: moneysystem.coin
+  bank:
+    description: Deposit coins into your balance
+    usage: /bank [hand|all]
+    permission: moneysystem.bank
+  bal:
+    description: Show your balance
+    usage: /bal
+    permission: moneysystem.bal
+  wallet:
+    description: Wallet operations
+    usage: /wallet give [player] <leather|iron|gold|diamond|nether>
+    permission: moneysystem.wallet.give
+  walletmenu:
+    description: Debug open wallet menu
+    usage: /walletmenu
+    permission: moneysystem.wallet
+
+
+permissions:
+  moneysystem.coin: { default: op }
+  moneysystem.bank: { default: true }
+  moneysystem.wallet.give: { default: op }
+  moneysystem.bal:  { default: true }
+  moneysystem.wallet: { default: op }

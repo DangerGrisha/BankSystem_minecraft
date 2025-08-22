@@ -1,0 +1,27 @@
+plugins { id 'java' }
+
+group = 'org.football'
+version = '0.1-beta'
+
+repositories {
+    mavenCentral()
+    maven { url = "https://repo.papermc.io/repository/maven-public/" }
+    maven { url = 'https://jitpack.io' } // нужно для VaultAPI
+}
+
+dependencies {
+    compileOnly "io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT"
+
+    compileOnly "com.github.MilkBowl:VaultAPI:1.7.1"
+
+    // Adventure (чтобы IDE точно увидела классы net.kyori.*)
+    compileOnly platform("net.kyori:adventure-bom:4.24.0")
+    compileOnly "net.kyori:adventure-api"
+    compileOnly "net.kyori:adventure-text-serializer-plain"
+}
+
+
+java {
+    // Компилируем плагин под Java 21
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
